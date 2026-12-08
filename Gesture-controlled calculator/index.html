@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gesture Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="calculator">
+    <div class="screen">
+      <div id="history" class="history"></div>
+      <div id="display" class="display">0</div>
+    </div>
+
+    <div class="keys">
+      <button data-action="clear" class="key wide util">AC</button>
+      <button data-action="delete" class="key util">DEL</button>
+      <button data-op="/" class="key op">÷</button>
+
+      <button data-num="7" class="key">7</button>
+      <button data-num="8" class="key">8</button>
+      <button data-num="9" class="key">9</button>
+      <button data-op="*" class="key op">×</button>
+
+      <button data-num="4" class="key">4</button>
+      <button data-num="5" class="key">5</button>
+      <button data-num="6" class="key">6</button>
+      <button data-op="-" class="key op">−</button>
+
+      <button data-num="1" class="key">1</button>
+      <button data-num="2" class="key">2</button>
+      <button data-num="3" class="key">3</button>
+      <button data-op="+" class="key op">+</button>
+
+      <button data-num="0" class="key wide">0</button>
+      <button data-num="." class="key">.</button>
+      <button data-action="equals" class="key equals">=</button>
+    </div>
+  </main>
+
+  <aside class="camera-panel">
+    <video id="video" playsinline muted></video>
+    <p id="status">Camera is off</p>
+    <button id="start-btn">Turn on hand control</button>
+    <p class="help">Move your hand to aim. Pinch your thumb and index finger together to press a key.</p>
+  </aside>
+
+  <div id="cursor" class="cursor"></div>
+
+  <!-- MediaPipe Hands does the hand tracking. It needs internet the first time. -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
